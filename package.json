@@ -4,6 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "npx --yes http-server . -p 8080 -c-1"
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && node scripts/serve.mjs dist 8080",
+    "dev": "node scripts/serve.mjs . 8080"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^6.0.0",
+    "@fontsource/big-shoulders-display": "^6.0.0",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

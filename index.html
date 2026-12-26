@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>Stunt lot</title>
 <meta name="claude:search" content="Stunt lot is a 3D motorcycle stunt game. Pick one of seven bikes, from moped to grand tourer, and paint it. Shape the rider's height, weight, face and beard. Ride a big asphalt lot doing wheelies, stoppies, burnouts with tyre smoke, jumps, handstands and seat surfing. Keyboard, touch or a game controller with analog sticks and triggers. No timer, no score to beat, no crashing. Or fill a moto meet with up to 12 bikes, mingle in the parking lot, then lead the group through a small town. Or go trail riding in a forest dirt park with jumps, berms, a creek and a sawmill.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;900&display=swap">
+<link rel="stylesheet" href="./styles/fonts.css">
 <style>
 :root{color-scheme:light;--paper:#eceae4;--ink:#17181a;--mute:#5d5f61;--line:#c9c6bd;--red:#c9281a;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
@@ -90,12 +90,6 @@ body[data-pad="1"] #panel :is(button,input):focus{outline:3px solid var(--red);o
 <div id="wait" role="status" hidden><b>Moto meet</b><span>Building the town</span></div>
 <div class="rm" id="pads"><div id="stick" aria-label="Steer"><i></i></div><div id="btns" class="r"><button type="button" data-k="wheelie">Wheelie</button><button type="button" data-k="stoppie">Stoppie</button><button type="button" data-k="hop">Hop</button><button type="button" data-k="burn">Burn</button><button type="button" data-k="brake">Brake</button><button type="button" data-k="gas">Gas</button></div></div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module">
-const bar=document.getElementById('bar'),msg=document.getElementById('loadMsg'),load=document.getElementById('load');
-const progress=(p,t)=>{bar.style.width=p*100+'%';if(t)msg.textContent=t;if(p>=1){load.remove();window.ready=1}};
-const fail=e=>{console.error(e);msg.textContent=/WebGL|context/i.test(e&&e.message)?'This browser has no 3D graphics (WebGL) available. Try another browser, or turn on hardware acceleration.':'The game could not load. Check your connection and reload the page.'};
-const start=d=>import('./js/main.js').then(m=>m.boot(progress,d||{})).catch(fail);
-window.claude?.hot?.ready?window.claude.hot.ready(start):start();
-</script>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.min.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="./js/boot.js"></script>
 </body></html>

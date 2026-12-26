@@ -1,33 +1,24 @@
 # Stunt lot
 
-A three.js motorcycle stunt game. Plain ES modules with no build step. Every model, texture and sound is generated in code, so there are no asset files.
+A three.js motorcycle stunt game. Plain ES modules at the source level, bundled for distribution. Every model, texture and sound is generated in code, so there are no asset files. Three.js and the two fonts come from npm, so the built game runs with no network connection.
 
 ## Run it
 
-Browsers don't load ES modules from `file://`, so use a local server:
-
 ```sh
-npm start                      # http://localhost:8080, caching off
-# or
-python3 -m http.server 8080
+npm install
+npm run build                  # bundles js/ and fonts into dist/
+npm start                      # builds, then serves dist/ at http://localhost:8080
 ```
 
-You need an internet connection: `index.html` loads three.js 0.170.0 from jsDelivr (see the import map) and two fonts from Google Fonts.
-
-To work offline, run `npm install three@0.170.0` and point the import map at it:
-
-```json
-{ "imports": {
-  "three": "./node_modules/three/build/three.module.min.js",
-  "three/addons/": "./node_modules/three/examples/jsm/"
-} }
-```
+The `dist/` folder is self-contained: it has no CDN, font or other external requests. Open `dist/index.html` directly from disk (`file://`) or serve it with any static server. `npm run dev` serves the unbundled source from the repo root at http://localhost:8080 instead.
 
 ## Files
 
 | File | What it does |
 |---|---|
 | `index.html` | Page, all CSS, controls list, import map, loader |
+| `js/boot.js`, `styles/fonts.css` | Loader entry point; local @font-face rules for the fonts in `node_modules` |
+| `scripts/build.mjs`, `scripts/serve.mjs` | esbuild offline bundle into `dist/`; dependency-free static server |
 | `js/main.js` | Boot, renderer, post-processing, cameras, input, tricks, game loop |
 | `js/ride.js` | Riding physics: throttle, steering, wheelies, jumps, landings, suspension |
 | `js/pad.js` | Game controller input and D-pad trick mapping |
